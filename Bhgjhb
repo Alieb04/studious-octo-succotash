@@ -1,0 +1,18 @@
+import streamlit as st
+
+st.title("💰 Bileşik Faiz Hesaplayıcı")
+st.write("Yıllık getiri ve enflasyonu gir, yatırımlarının gelecekteki değerini gör.")
+
+annual_return = st.number_input("Yıllık getiri oranı (%)", min_value=0.0, step=0.1)
+annual_inflation = st.number_input("Yıllık enflasyon oranı (%)", min_value=0.0, step=0.1)
+years = st.number_input("Yıl sayısı", min_value=1, step=1)
+first_year_investment = st.number_input("İlk yıl yatırılan miktar ($)", min_value=0.0, step=100.0)
+
+if st.button("💡 Hesapla"):
+    investment = 0
+    yearly_investment = first_year_investment
+    for _ in range(int(years)):
+        investment = (investment + yearly_investment) * (1 + annual_return / 100)
+        yearly_investment *= (1 + annual_inflation / 100)
+
+    st.success(f"🎉 Tebrikler! {int(years)} yıl sonunda {investment:,.2f} dolarınız oldu.")
